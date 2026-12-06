@@ -5,7 +5,6 @@ dialogue-bazaar.json	dlg/270/113	Ah...\,\, you mean\, he has been\, struck\, by\
 dialogue-bazaar.json	dlg/270/122	He\,\, must have been\, struck\, by\, the Spore-Blight Curse!	Он, \,\,должно быть, \,поражён \,\,Проклятием споровой гнили!	Название проклятия требует проверки по игровому контексту.
 dialogue-bazaar.json	dlg/270/230	And\,\, the other side\, is\, one of them…	And\,\, the other side\, is\, one of them…	Фраза обрывается и остаётся без ясной связи с предыдущей; нужен контекст сцены.
 dialogue-bazaar.json	dlg/284/17/menu	OLD	OLD	Неясно, является ли OLD видимой репликой или служебной меткой; нужен контекст сцены.
-dialogue-bazaar.json	dlg/302/12	Held\, back the weather\,\,, or\, however\, the saying goes?	Held\, back the weather\,\,, or\, however\, the saying goes?	Фраза звучит неидиоматично; точный смысл требует проверки по контексту.
 dialogue-bazaar.json	dlg/338/31/menu	KNOWS PLAYER	KNOWS PLAYER	Похоже на служебную метку варианта; проверить, отображается ли она игроку.
 dialogue-bazaar.json	dlg/348/16/menu	CRAZY	CRAZY	Короткая метка ответа; контекста недостаточно, чтобы определить, отображается ли она игроку.
 dialogue-bazaar.json	dlg/350/26/menu	FIRST	FIRST	Короткая метка ответа; контекста недостаточно, чтобы понять, показывается ли она игроку.

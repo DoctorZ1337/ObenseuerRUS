@@ -307,6 +307,11 @@ def entries():
     tpl("lockpick/chance", "(Lockpick — {0})", "(Взлом — {0})", "PlayerLockpicking: на случай нового уровня сложности")
     # Подсказка к требованию улучшения (UpgradeRequirementUI): заголовок, ниже "Подвал: Самодельный".
     text("upgrade/required", "Minimum required upgrade", "Минимальное требуемое улучшение", "UpgradeRequirementUI: подсказка")
+    for k, s, t in (("extension-front", "Extension front", "Передняя пристройка"),
+                    ("extension-back", "Extension back", "Задняя пристройка"),
+                    ("balcony-front", "Balcony front", "Передний балкон"),
+                    ("balcony-back", "Balcony back", "Задний балкон")):
+        text("upgrade/" + k, s, t, "ApartmentInfoUI: название улучшения")
     # Уведомления ремонта (TenementUpgradeCleanupArea.ReportCleanup, TenementController): ремонт склеивается из
     # "the <улучшение> renovation[ in apartment N]", название улучшения игра пишет строчными.
     text("renovation/cleanup", "Renovation cleanup", "Уборка перед ремонтом", "Notifications: заголовок")
@@ -335,6 +340,11 @@ def entries():
     tpl("crime/hours", "{0}h", "{0} ч", "Lua GetSentenceLengthPreArrest; ItemInfoPanel")
     tpl("bank/loan", "{0} with a payment time of {1} months and an interest of {2}%",
         "{0} со сроком выплаты {1} мес. и ставкой {2}%", "Lua GetLoanDetailsDialogue", "lua")
+    for k, s, t in (("deposit-denied", "Deposit not allowed", "Внести нельзя"),
+                    ("account-frozen", "Account frozen", "Счёт заморожен"),
+                    ("deposit-withdraw", "Deposit / Withdraw", "Внести / снять"),
+                    ("deposit-and-withdraw", "Deposit And Withdraw", "Внести и снять")):
+        text("bank/" + k, s, t, "BankUI.SliderOC / SliderRM: подпись кнопки")
     # Заключение врача о зависимостях (TreatmentAddictions.cs) собирается из этих частей; списки — через " and ".
     tpl("addiction/withdrawal", "Your {0} addiction widthdrawal symptoms are about to start soon", "Скоро начнётся ломка: {0}", "TreatmentAddictions")
     tpl("addiction/high", "You're very addicted to {0}", "Сильная зависимость: {0}", "TreatmentAddictions")
@@ -422,6 +432,7 @@ def entries():
     # Окно станка (ManufacturingProcessInfo, ManufacturingPowerUI): объём "5L", топливо "7,2h/12h", кнопка остановки.
     tpl("manufacturing/liters", "{0}L", "{0} л", "ManufacturingProcessInfo: количество жидкости")
     tpl("manufacturing/fuel", "{0}h/{1}h", "{0} ч/{1} ч", "ManufacturingPowerUI: остаток топлива")
+    text("manufacturing/start", "Start", "Начать", "ManufacturingProcessPanel.SetImageAndButton: кнопка запуска процесса")
     text("manufacturing/abort", "Abort", "Прервать", "ManufacturingProcessPanel: кнопка остановки процесса")
     # Гостиница (Hotel.cs): срок аренды "1 night: 42 OC" … "7 nights: 294 OC".
     tpl("hotel/night-1", "1 night: {0}", "1 ночь: {0}", "Hotel: срок и цена номера")
@@ -480,6 +491,10 @@ def entries():
         scoped("action/slot-locked/" + k, "action", k + " locked", v + " зафиксирован", "SlotMachineGameplay: барабан зафиксирован")
     # Заголовок этих кнопок — "Lock"; в общем словаре это глагол для дверей «Запереть». У заголовка UseText scope usetitle.
     scoped("usetitle/slot-lock", "usetitle", "Lock", "Фиксация", "SlotMachineGameplay: заголовок кнопки фиксации барабана (UseText)")
+    scoped("usetitle/iv-bag", "usetitle", "IV Bag", "Капельница", "level6: InteractableRelay:title")
+    scoped("usetitle/parcel", "usetitle", "Parcel", "Посылка", "InteractableRelay:title (посылка в ячейке)")
+    scoped("action/receipt-machine-empty", "action", "Nothing to Process", "Нечего обработать",
+           "level111: Button:_Lock.overrideLockMessage (аппарат для чеков)")
     tpl("modifier/efficiency", "Efficiency: {0}%", "Эффективность: {0}%", "ModifierUI.UpdateQualityModifierInfo")
     text("modifier/efficiency-details", "Affects working speed, output quality and fuel economy",
          "Влияет на скорость работы, качество продукции и расход топлива", "ModifierUI.UpdateQualityModifierInfo")

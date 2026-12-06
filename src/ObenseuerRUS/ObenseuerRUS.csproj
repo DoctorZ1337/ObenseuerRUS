@@ -7,7 +7,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>ObenseuerRUS</AssemblyName>
     <RootNamespace>ObenseuerRUS</RootNamespace>
-    <Version>0.5.13</Version>
+    <Version>0.6.0</Version>
     <Nullable>disable</Nullable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
@@ -76,6 +76,8 @@
   <!-- Кириллица Roboto для вывесок — внутри DLL: помощник обновления версий до 0.5.10 не пропускает новые файлы в fonts/. -->
   <ItemGroup>
     <EmbeddedResource Include="Fonts\RobotoCyrillic-Regular.ttf" LogicalName="RobotoCyrillic-Regular.ttf" />
+    <!-- Русские надписи на текстурах: только изменённые участки (tools/textures/render.py), текстур игры в пакете нет. -->
+    <EmbeddedResource Include="Textures\textures.bin" LogicalName="textures.bin" />
   </ItemGroup>
 
   <Target Name="CheckObenseuerSetup" BeforeTargets="PrepareForBuild">

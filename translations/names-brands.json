@@ -187,6 +187,7 @@
     {"id": "brand/Skeida", "kind": "brand", "source": "Skeida", "target": "Скейда", "status": "translated", "context": "пример: dialogue-resident.json: …Дерьмо... аптека Skeida!…"},
     {"id": "brand/SMV", "kind": "brand", "source": "SMV", "target": "СГВ", "status": "translated", "context": "Stalburg Mushroom Virus — Сталбургский грибной вирус"},
     {"id": "brand/SNW", "kind": "brand", "source": "SNW", "target": "СНВ", "status": "translated", "context": "проект SNW (записки, остатки проекта)"},
+    {"id": "brand/S.N.W", "kind": "brand", "source": "S.N.W", "target": "СНВ", "status": "translated", "context": "вариант написания SNW в репликах Хески Павонена и Мейсона Йокинена"},
     {"id": "brand/Socca", "kind": "brand", "source": "Socca", "target": "Сокка", "status": "translated", "context": "пример: dialogue-bazaar.json: …и, может, подсыпь яду в его Socca Junior...…"},
     {"id": "brand/Socca Junio", "kind": "brand", "source": "Socca Junio", "target": "Сокка Джунио", "status": "translated", "context": "пример: tables.json: …л, что нужно отравить бутылку Socca Junio и подарить её их боссу. Он д…"},
     {"id": "brand/Socca Junior", "kind": "brand", "source": "Socca Junior", "target": "Сокка Джуниор", "status": "translated", "context": "пример: dialogue-bazaar.json: …Вот (Отдать отравленный Socca Junior)…"},

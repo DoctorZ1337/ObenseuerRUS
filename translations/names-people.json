@@ -406,6 +406,7 @@
     {"id": "person/Nakkiha", "kind": "person", "source": "Nakkiha", "target": "Наккиха", "status": "translated", "context": "имя; пример: dialogue-mines.json: …Сходи к Ken Nakkiha... то есть... Nakahara. О…"},
     {"id": "person/Nakkihaara", "kind": "person", "source": "Nakkihaara", "target": "Наккихаара", "status": "translated", "context": "имя; пример: dialogue-mines.json: …Ты говорил с Ken Nakkihaara... он обычно наверху...…"},
     {"id": "person/Nakkila", "kind": "person", "source": "Nakkila", "target": "Наккила", "status": "translated", "context": "имя; в игре: Irmeli Nakkila"},
+    {"id": "person/Neighbor", "kind": "person", "source": "Neighbor", "target": "Сосед", "status": "translated", "context": "псевдоним Безумного соседа в Character.LastName; табличка жильцов TenementResidentTextList"},
     {"id": "person/Neulakoski", "kind": "person", "source": "Neulakoski", "target": "Неулакоски", "status": "translated", "context": "имя; в игре: Arto Neulakoski, Helena Neulakoski"},
     {"id": "person/Newmum", "kind": "person", "source": "Newmum", "target": "Ньюмам", "status": "translated", "context": "имя"},
     {"id": "person/Nickelson", "kind": "person", "source": "Nickelson", "target": "Никельсон", "status": "translated", "context": "имя; в игре: Tim Nickelson"},

@@ -23,8 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import catalog_io  # noqa: E402
 
-# Шаблоны из кода, которые совпадают с чужими строками и портят их перевод (см. main).
-TOO_GENERIC = {"({0} to {1})"}
+# Шаблоны, которые перехватывают готовые переводы. Оценку качества нужно переводить целой строкой: «Качество: превосходное».
+TOO_GENERIC = {"({0} to {1})", "{0}\nQuality: {1}"}
 
 SKIP_DIRS = ("BehaviorDesigner", "Pathfinding", "ECM", "Beautify", "DG.", "Steamworks", "CrazyMinnow", "Unity.",
              "UnityStandardAssets", "AmplifyShader", "TMPro", "FullSerializer", "SFB", "Properties")

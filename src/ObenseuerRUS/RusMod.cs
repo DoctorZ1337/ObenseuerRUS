@@ -10,15 +10,15 @@ using UnityEngine.SceneManagement;
 
 namespace ObenseuerRUS
 {
-    [ModInfo("obenseuerrus", "Русификатор Obenseuer", "0.5.13")]
+    [ModInfo("obenseuerrus", "Русификатор Obenseuer", "0.6.0")]
     [ModDependency("obenseuer.moddingframework", "0.12.0")]
     public sealed class RusMod : FrameworkMod
     {
         internal static RusMod Instance;
         private Catalog catalog;
         private TextTranslator translator;
-        private ModSetting<bool> isEnabled, dialogue, ui, people, brands, logMissing, checkUpdates;
-        private ModKeybind toggleKey;
+        private ModSetting<bool> isEnabled, dialogue, ui, textures, people, brands, logMissing, checkUpdates;
+        private ModKeybind toggleKey, texturesKey;
         private readonly HashSet<string> missing = new HashSet<string>(StringComparer.Ordinal);
         private string folder;
         private bool missingDirty;
@@ -36,6 +36,7 @@ namespace ObenseuerRUS
             isEnabled = Config.Bind("General", "Enabled", true, "Включить русский перевод.");
             ui = Config.Bind("General", "TranslateInterface", true, "Переводить интерфейс, предметы, задания, записки.");
             dialogue = Config.Bind("General", "TranslateDialogue", true, "Переводить диалоги.");
+            textures = Config.Bind("General", "TranslateTextures", true, "Русские надписи на текстурах: вывески, таблички, плакаты, экраны.");
             // Ключи новые (были TranslatePeopleNames/TranslateBrandNames со значением false по умолчанию): у обновившихся
             // в конфиге записано старое false, которое никто не выбирал, а теперь кириллица включена по умолчанию.
             people = Config.Bind("General", "CyrillicPeopleNames", true, "Писать кириллицей имена людей (например, Арво Киркастая).");
@@ -43,7 +44,9 @@ namespace ObenseuerRUS
             logMissing = Config.Bind("Debug", "LogUntranslated", false, "Записывать строки интерфейса, где остался английский текст (целиком или частично), в untranslated.txt в папке мода.");
             checkUpdates = Config.Bind("Updates", "CheckForUpdates", true, "При запуске проверять, вышла ли новая версия перевода, и предлагать её установить.");
             toggleKey = Mod.Key("ToggleLanguage", "Русский / английский", KeyCode.F9);
+            texturesKey = Mod.Key("ToggleTextures", "Надписи на текстурах", KeyCode.F10);
             LoadCatalog();
+            LoadTextures();
             ShowPreviousUpdateError();
             StartUpdater();
             ApplySettings();
@@ -54,16 +57,19 @@ namespace ObenseuerRUS
             isEnabled.Changed += OnSettingChanged;
             ui.Changed += OnSettingChanged;
             dialogue.Changed += OnSettingChanged;
+            textures.Changed += OnSettingChanged;
             people.Changed += OnSettingChanged;
             brands.Changed += OnSettingChanged;
             EnsureAll();
             TmpLocalizer.Sweep();
+            Guard("текстуры", TextureLocalizer.Sweep);
             if (SceneManager.GetActiveScene().name == VersionStamp.Scene) OnSceneLoaded(VersionStamp.Scene);
         }
 
-        // Клавиша переключает General/Enabled; дальше работает тот же OnSettingChanged, что и для меню Mods.
+        // Клавиши переключают General/Enabled и General/TranslateTextures; дальше работает тот же OnSettingChanged, что и для меню Mods.
         private void Update()
         {
+            Guard("текстуры", TextureLocalizer.Tick);
             if (updater != null)
             {
                 string notice;
@@ -84,6 +90,11 @@ namespace ObenseuerRUS
                 FlushMissing();
             }
             if (UiState.IsTyping) return;
+            if (texturesKey != null && texturesKey.Down())
+            {
+                textures.Value = !textures.Value;
+                Log.Info(textures.Value ? "надписи на текстурах включены клавишей" : "надписи на текстурах выключены клавишей");
+            }
             if (toggleKey == null || !toggleKey.Down()) return;
             isEnabled.Value = !isEnabled.Value;
             Log.Info(isEnabled.Value ? "перевод включён клавишей" : "перевод выключен клавишей");
@@ -165,11 +176,25 @@ namespace ObenseuerRUS
             LuaFunctions.Translator = translator;
         }
 
+        private void LoadTextures()
+        {
+            try
+            {
+                if (TextureLocalizer.Load()) Log.Info("надписей на текстурах: " + TextureLocalizer.Count);
+            }
+            catch (Exception e)
+            {
+                Log.Error("пакет надписей на текстурах не загружен, они останутся английскими", e);
+            }
+        }
+
         private void ApplySettings()
         {
             RusPreprocessor.Enabled = isEnabled.Value && ui.Value;
             // Имена в диалогах меняются там же, где интерфейс: окно диалога — тоже текст TextMeshPro.
             translator.Names = ProperNames.For(catalog, people.Value, brands.Value);
+            // Названия и имена на текстурах — кириллицей по тем же настройкам, что и в тексте.
+            TextureLocalizer.SetState(isEnabled.Value && textures.Value ? (brands.Value ? 1 : 0) | (people.Value ? 2 : 0) : -1);
         }
 
         private void OnSettingChanged()
@@ -185,6 +210,7 @@ namespace ObenseuerRUS
             if (scene == VersionStamp.Scene) Guard("версия в меню", () => VersionStamp.Add("Перевод " + modVersion));
             EnsureAll();
             TmpLocalizer.Sweep();
+            Guard("текстуры", TextureLocalizer.Sweep);
             FlushMissing();
         }
 
