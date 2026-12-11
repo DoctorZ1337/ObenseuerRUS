@@ -493,6 +493,15 @@ def entries():
     scoped("usetitle/slot-lock", "usetitle", "Lock", "Фиксация", "SlotMachineGameplay: заголовок кнопки фиксации барабана (UseText)")
     scoped("usetitle/iv-bag", "usetitle", "IV Bag", "Капельница", "level6: InteractableRelay:title")
     scoped("usetitle/parcel", "usetitle", "Parcel", "Посылка", "InteractableRelay:title (посылка в ячейке)")
+    # InteractableFurnitureDisplay добавляет к названию цену и остаток товара.
+    ctx = "InteractableFurnitureDisplay.UpdateUseMessage: ценник мебели"
+    tpl("furniture-display/rm", "{0} - {1} RM", "{0} — {1} РД", ctx, "usetitle")
+    tpl("furniture-display/oc", "{0} - {1} OC", "{0} — {1} КМ", ctx, "usetitle")
+    tpl("furniture-display/both", "{0} - {1} RM, {2} OC", "{0} — {1} РД, {2} КМ", ctx, "usetitle")
+    tpl("furniture-display/in-stock", "{0} - In stock: {1}", "{0} — в наличии: {1}", ctx, "usetitle")
+    tpl("furniture-display/out-of-stock", "{0} - Out of Stock", "{0} — нет в наличии", ctx, "usetitle")
+    scoped("furniture-display/cashier", "action", "See cashier to purchase", "Обратитесь к кассиру",
+           "InteractableFurnitureDisplay: подсказка для выставочного товара")
     scoped("action/receipt-machine-empty", "action", "Nothing to Process", "Нечего обработать",
            "level111: Button:_Lock.overrideLockMessage (аппарат для чеков)")
     tpl("modifier/efficiency", "Efficiency: {0}%", "Эффективность: {0}%", "ModifierUI.UpdateQualityModifierInfo")

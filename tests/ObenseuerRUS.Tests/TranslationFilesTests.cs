@@ -231,6 +231,11 @@ namespace ObenseuerRUS.Tests
         [InlineData("usetitle", "Winning Line: Center", "Выигрышная линия: центр")]
         [InlineData("usetitle", "IV Bag", "Капельница")]
         [InlineData("usetitle", "Parcel", "Посылка")]
+        [InlineData("usetitle", "Red Sofa - 81,90 RM ", "Красный диван — 81,90 РД ")]
+        [InlineData("usetitle", "Blue Sofa - 120 OC", "Синий диван — 120 КМ")]
+        [InlineData("usetitle", "Purple Sofa - 81.90 RM, 120 OC - In stock: 3", "Фиолетовый диван — 81.90 РД, 120 КМ — в наличии: 3")]
+        [InlineData("usetitle", "Yellow Sofa - Out of Stock", "Жёлтый диван — нет в наличии")]
+        [InlineData("action", "(See cashier to purchase)", "(Обратитесь к кассиру)")]
         [InlineData("action", "(Nothing to Process)", "(Нечего обработать)")]
         [InlineData(null, "Lock", "Запереть")]
         // Строки одного объекта: половинки заставки интро и круглая кнопка; вывеска "OPEN" остаётся «ОТКРЫТО».
